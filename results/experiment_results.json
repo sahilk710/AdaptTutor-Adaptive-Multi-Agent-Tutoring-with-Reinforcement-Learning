@@ -1,0 +1,128 @@
+{
+  "rl_system": {
+    "mean_learning_gain": 0.08782731232624627,
+    "std_learning_gain": 0.07989982611813697,
+    "mean_reward": 5.533587155810099,
+    "mean_engagement": 0.4533975999999999,
+    "mean_concepts_mastered": 1.24,
+    "mean_accuracy": 0.44149985253749674,
+    "mean_estimation_error": 0.21400735966898715,
+    "per_type_learning_gain": {
+      "average_learner": 0.07007984310819601,
+      "fast_learner": 0.21376865811672383,
+      "struggling_learner": 0.01663840082070196,
+      "inconsistent_learner": 0.05082234725936323
+    },
+    "action_distribution": {
+      "TEACH": 1997,
+      "PRACTICE_EASY": 2448,
+      "PRACTICE_MEDIUM": 3073,
+      "PRACTICE_HARD": 711,
+      "REVIEW": 88,
+      "ASSESS": 41,
+      "EXPLAIN": 1642
+    }
+  },
+  "baselines": [
+    {
+      "name": "Random",
+      "mean_learning_gain": 0.07291968202579518,
+      "std_learning_gain": 0.07523575049177453,
+      "mean_reward": 5.382527147268757,
+      "mean_engagement": 0.4481323999999999,
+      "mean_concepts_mastered": 1.055,
+      "per_type_learning_gain": {
+        "average_learner": 0.05800964436363044,
+        "fast_learner": 0.18579431791320325,
+        "struggling_learner": 0.004258661846278389,
+        "inconsistent_learner": 0.043616103980068675
+      }
+    },
+    {
+      "name": "Fixed Curriculum",
+      "mean_learning_gain": 0.06442220631906928,
+      "std_learning_gain": 0.07921967552334858,
+      "mean_reward": 6.134434639060851,
+      "mean_engagement": 0.4498252999999998,
+      "mean_concepts_mastered": 1.035,
+      "per_type_learning_gain": {
+        "average_learner": 0.04541775954538269,
+        "fast_learner": 0.18572559546761164,
+        "struggling_learner": -0.0013003501780741542,
+        "inconsistent_learner": 0.027845820441356927
+      }
+    },
+    {
+      "name": "Rule-Based Adaptive",
+      "mean_learning_gain": 0.08207322287804963,
+      "std_learning_gain": 0.04551284390032973,
+      "mean_reward": -14.050608572122679,
+      "mean_engagement": 0.4033030999999998,
+      "mean_concepts_mastered": 0.4,
+      "per_type_learning_gain": {
+        "average_learner": 0.07957958643877999,
+        "fast_learner": 0.14913998306959217,
+        "struggling_learner": 0.0358758393371727,
+        "inconsistent_learner": 0.06369748266665361
+      }
+    }
+  ],
+  "statistical_comparisons": [
+    {
+      "t_statistic": 1.9162076096545133,
+      "p_value": 0.056057258530723734,
+      "significant": "False",
+      "cohens_d": 0.19210161683058072,
+      "effect_size": "negligible",
+      "mean_difference": 0.014907630300451086,
+      "confidence_interval": [
+        -0.0003022461002720883,
+        0.03011750670117426
+      ],
+      "system_mean": 0.08782731232624627,
+      "system_std": 0.07989982611813697,
+      "baseline_mean": 0.07291968202579518,
+      "baseline_std": 0.07523575049177453,
+      "name": "Random"
+    },
+    {
+      "t_statistic": 2.934436872566942,
+      "p_value": 0.0035350934404936485,
+      "significant": "True",
+      "cohens_d": 0.2941800590224237,
+      "effect_size": "small",
+      "mean_difference": 0.02340510600717699,
+      "confidence_interval": [
+        0.007811538930996511,
+        0.03899867308335747
+      ],
+      "system_mean": 0.08782731232624627,
+      "system_std": 0.07989982611813697,
+      "baseline_mean": 0.06442220631906928,
+      "baseline_std": 0.07921967552334858,
+      "name": "Fixed Curriculum"
+    },
+    {
+      "t_statistic": 0.8827465685717001,
+      "p_value": 0.3780445852713753,
+      "significant": "False",
+      "cohens_d": 0.08849617453760396,
+      "effect_size": "negligible",
+      "mean_difference": 0.0057540894481966365,
+      "confidence_interval": [
+        -0.0069897473800214875,
+        0.01849792627641476
+      ],
+      "system_mean": 0.08782731232624627,
+      "system_std": 0.07989982611813697,
+      "baseline_mean": 0.08207322287804963,
+      "baseline_std": 0.04551284390032973,
+      "name": "Rule-Based Adaptive"
+    }
+  ],
+  "adaptivity_score": 0.5387646041738271,
+  "training_time_seconds": 120.34697604179382,
+  "training_episodes": 2000,
+  "eval_episodes": 200,
+  "seed": 42
+}
