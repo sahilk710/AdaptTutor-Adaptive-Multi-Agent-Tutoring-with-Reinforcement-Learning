@@ -1,0 +1,90 @@
+# =============================================================================
+# AdaptTutor Configuration
+# =============================================================================
+
+# --- Knowledge Domain ---
+knowledge:
+  domain: "mathematics"
+  num_concepts: 15          # Number of math concepts in the curriculum
+  prerequisite_depth: 4     # Max depth of prerequisite chains
+  difficulty_levels: 3      # Easy, Medium, Hard
+
+# --- Student Simulation ---
+student:
+  # Bayesian Knowledge Tracing parameters
+  bkt:
+    p_init_range: [0.05, 0.3]     # Prior probability of knowing a concept
+    p_learn_range: [0.05, 0.2]    # Probability of learning after practice
+    p_slip_range: [0.05, 0.15]    # Probability of wrong answer despite knowing
+    p_guess_range: [0.1, 0.3]     # Probability of right answer despite not knowing
+
+  # Student archetypes
+  archetypes:
+    fast_learner:
+      p_learn_mult: 2.0       # Learns 2x faster than average
+      p_slip_mult: 0.5        # Makes fewer careless mistakes
+      engagement_decay: 0.01  # Stays engaged longer
+    average_learner:
+      p_learn_mult: 1.0
+      p_slip_mult: 1.0
+      engagement_decay: 0.03
+    struggling_learner:
+      p_learn_mult: 0.5
+      p_slip_mult: 1.5
+      engagement_decay: 0.05
+    inconsistent_learner:
+      p_learn_mult: 1.0
+      p_slip_mult: 2.0        # High variance in performance
+      engagement_decay: 0.04
+
+# --- Tutoring Environment ---
+environment:
+  max_steps_per_session: 50     # Max interactions per tutoring session
+  num_actions: 7                # teach, practice_easy/med/hard, review, assess, explain
+  reward:
+    learning_gain_weight: 1.0   # Weight for knowledge improvement
+    engagement_weight: 0.3      # Weight for keeping student engaged
+    efficiency_weight: 0.2      # Weight for time efficiency
+    hint_penalty: -0.05         # Small penalty for over-hinting
+    mastery_bonus: 2.0          # Bonus when student masters a concept
+
+# --- PPO (Coordinator Agent) ---
+ppo:
+  learning_rate: 0.0003
+  gamma: 0.99                   # Discount factor (how much to value future rewards)
+  gae_lambda: 0.95              # GAE parameter for advantage estimation
+  clip_epsilon: 0.2             # PPO clipping parameter
+  entropy_coef: 0.05            # Encourages exploration (increased to prevent action collapse)
+  value_coef: 0.5               # Value loss coefficient
+  max_grad_norm: 0.5            # Gradient clipping
+  n_epochs: 10                  # PPO update epochs
+  batch_size: 64
+  n_steps: 2048                 # Steps before each update
+  hidden_sizes: [128, 64]       # Neural network hidden layers
+  total_timesteps: 100000       # Total training steps
+
+# --- Thompson Sampling (Question Selector) ---
+thompson:
+  prior_alpha: 1.0              # Beta distribution prior (successes)
+  prior_beta: 1.0               # Beta distribution prior (failures)
+  context_features: 8           # Number of context features
+  num_arms: 9                   # 3 difficulties x 3 question types
+  learning_rate: 0.01           # For contextual bandit neural network
+  hidden_size: 32
+  update_frequency: 10          # Update model every N selections
+
+# --- Training ---
+training:
+  num_episodes: 2000            # Total training episodes
+  eval_frequency: 100           # Evaluate every N episodes
+  eval_episodes: 50             # Episodes per evaluation
+  seed: 42
+  log_dir: "logs/"
+  save_dir: "checkpoints/"
+
+# --- Evaluation ---
+evaluation:
+  num_episodes: 200
+  student_types: ["fast_learner", "average_learner", "struggling_learner", "inconsistent_learner"]
+  baselines: ["random", "fixed_curriculum", "rule_based"]
+  confidence_level: 0.95        # For statistical tests

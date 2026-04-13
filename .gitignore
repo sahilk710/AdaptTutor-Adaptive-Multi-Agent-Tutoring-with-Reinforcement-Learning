@@ -1,0 +1,15 @@
+# Auto-generated files
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.eggs/
+logs/
+checkpoints/
+*.pt
+*.pth
+.env
+.DS_Store
+*.egg
+
